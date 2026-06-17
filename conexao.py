@@ -2,8 +2,8 @@ import psycopg2
 
 conn = psycopg2.connect(
     host="localhost",
-    database="stocks_db",   # nome do banco
-    user="postgres",         # seu usuário
-    password="julia123",    # minha senha do PostgreSQL
+    database="stocks_db",   
+    user="postgres",         
+    password="julia123",    # minha senha
     port="5432"
 )
