@@ -23,12 +23,21 @@ indice_commands = [
 ]
 
 try:
+    # 1. Primeiro bloco: Criação dos índices dentro da transação normal
     with conn:
         with conn.cursor() as cursor:
             for command in indice_commands:
                 print(f"Executando: {command}")
                 cursor.execute(command)
             print("Todos os índices criados com sucesso!")
+
+    # 2. Segundo bloco: Fora da transação anterior, isolamos o ANALYZE com autocommit
+    print("Atualizando estatísticas do otimizador (ANALYZE)...")
+    conn.autocommit = True
+    with conn.cursor() as cur:
+        cur.execute("ANALYZE stock_prices;")
+    print("Estatísticas atualizadas com sucesso!")
+
 except Exception as e:
     print(f"Erro ao criar índices: {e}")
 finally:
