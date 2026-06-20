@@ -1,0 +1,41 @@
+
+1. Teste de Filtro por Intervalo:
+
+
+-- 1A. Para analisar a performance no relatório (Cenario Lento ou Rápido)
+EXPLAIN ANALYZE 
+SELECT * FROM stock_prices 
+WHERE close > 0.8 AND close < 1.5;
+
+-- 1B. Para trazer os dados reais na tela
+SELECT * FROM stock_prices 
+WHERE close > 0.8 AND close < 1.5;
+
+
+2. Teste de Filtro Combinado de Data e Intervalo:
+
+-- 2A. Para analisar a performance da combinação de filtros
+EXPLAIN ANALYZE 
+SELECT * FROM stock_prices 
+WHERE date = '2022-01-03' AND volume BETWEEN 100000 AND 500000;
+
+-- 2B. Para trazer os dados reais na tela
+SELECT * FROM stock_prices 
+WHERE date = '2022-01-03' AND volume BETWEEN 100000 AND 500000;
+
+3. Ativar e Desativar Recursos
+
+--  desativa a combinação automática de índices 
+SET enable_bitmapscan = OFF;
+
+-- Reativa o comportamento padrão do banco
+SET enable_bitmapscan = ON;
+
+4. Criação de Índice HASH (esse e para a coluna date)
+
+
+CREATE INDEX IF NOT EXISTS idx_date_hash 
+ON stock_prices USING HASH (date);
+
+
+
