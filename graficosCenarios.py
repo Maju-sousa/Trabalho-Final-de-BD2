@@ -6,9 +6,9 @@ import statistics
 conn = conexao.conn
 cursor = conn.cursor()
 
-# -------------------------------------------------------
+
 # Consultas para testar (sem índice vs com índice)
-# -------------------------------------------------------
+
 
 consultas = [
     {
@@ -54,12 +54,12 @@ plt.style.use('ggplot')
 
 execucoes = list(range(1, NUM_EXECUCOES + 1))
 
-fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+fig, axes = plt.subplots(2, 2, figsize=(12, 8))
 axes = axes.flatten()
 
 for i, (nome, tempos) in enumerate(resultados.items()):
     axes[i].plot(execucoes, tempos, marker='o', color='steelblue', linestyle='-')
-    axes[i].set_title(nome, fontsize=11)
+    axes[i].set_title(nome, fontsize=10)
     axes[i].set_xlabel('Execução')
     axes[i].set_ylabel('Tempo (ms)')
     axes[i].grid(True, linestyle='--', alpha=0.6)
